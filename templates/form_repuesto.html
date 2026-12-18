@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Formulario Repuesto</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Inventario de repuestos
+            </small>
+
+        </div>
+
+        <a href="/inventario" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            {% if repuesto %}
+                Editar Repuesto
+            {% else %}
+                Agregar Repuesto
+            {% endif %}
+        </h1>
+
+        <p class="section-subtitle">
+            Registra o actualiza los repuestos disponibles dentro del inventario.
+        </p>
+
+    </div>
+
+    <div class="card shadow mx-auto" style="max-width: 800px;">
+
+        <div class="card-header">
+            Datos del Repuesto
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ accion }}" method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Sucursal
+                    </label>
+
+                    <select
+                        name="id_sucursal"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione una sucursal
+                        </option>
+
+                        {% for sucursal in sucursales %}
+
+                            <option
+                                value="{{ sucursal.id_sucursal }}"
+                                {% if repuesto and repuesto.id_sucursal == sucursal.id_sucursal %}selected{% endif %}
+                            >
+                                {{ sucursal.nombre_sucursal }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre del Repuesto
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nombre_repuesto"
+                        class="form-control"
+                        value="{{ repuesto.nombre_repuesto if repuesto else '' }}"
+                        placeholder="Ejemplo: Pantalla Samsung A52"
+                        required
+                    >
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Stock Actual
+                        </label>
+
+                        <input
+                            type="number"
+                            name="stock_actual"
+                            class="form-control"
+                            value="{{ repuesto.stock_actual if repuesto else 0 }}"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Stock Mínimo Crítico
+                        </label>
+
+                        <input
+                            type="number"
+                            name="stock_minimo_critico"
+                            class="form-control"
+                            value="{{ repuesto.stock_minimo_critico if repuesto else 0 }}"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Precio Costo
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="precio_costo"
+                            class="form-control"
+                            value="{{ repuesto.precio_costo if repuesto else 0 }}"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Precio Venta
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="precio_venta"
+                            class="form-control"
+                            value="{{ repuesto.precio_venta if repuesto else 0 }}"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                    >
+                        Guardar Repuesto
+                    </button>
+
+                    <a href="/inventario" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

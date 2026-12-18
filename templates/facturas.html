@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Facturas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Facturas emitidas
+            </small>
+
+        </div>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            Facturas Emitidas
+        </h1>
+
+        <p class="section-subtitle">
+            Consulta las facturas generadas y descarga su representación gráfica en PDF.
+        </p>
+
+    </div>
+
+    <table class="table table-bordered table-hover shadow">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Ticket</th>
+
+                <th>Cliente</th>
+
+                <th>NIT</th>
+
+                <th>Nombre Facturación</th>
+
+                <th>Repuestos</th>
+
+                <th>Mano Obra</th>
+
+                <th>Total</th>
+
+                <th>Estado</th>
+
+                <th>PDF</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for factura in facturas %}
+
+            <tr>
+
+                <td>{{ factura.id_factura }}</td>
+
+                <td>{{ factura.id_ticket }}</td>
+
+                <td>{{ factura.cliente_nombre }}</td>
+
+                <td>{{ factura.nit_cliente }}</td>
+
+                <td>{{ factura.nombre_facturacion }}</td>
+
+                <td>Q{{ factura.monto_repuestos }}</td>
+
+                <td>Q{{ factura.monto_mano_obra }}</td>
+
+                <td>
+                    <strong>
+                        Q{{ factura.monto_total }}
+                    </strong>
+                </td>
+
+                <td>
+
+                    {% if factura.estado_emision == "Emitida" %}
+
+                        <span class="badge bg-success">
+                            Emitida
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            Encolada Offline
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a
+                        href="/factura-pdf/{{ factura.id_factura }}"
+                        class="btn btn-sm btn-primary"
+                        target="_blank"
+                    >
+                        Ver PDF
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

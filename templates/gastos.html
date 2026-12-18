@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Gastos y Planilla</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Gastos operativos y planilla
+            </small>
+
+        </div>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            Gastos y Planilla
+        </h1>
+
+        <p class="section-subtitle">
+            Desglose general de gastos administrativos, planilla, costos por sucursal y pago por trabajador.
+        </p>
+
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-stat">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Gastos</h5>
+
+                    <h2>
+                        Q{{ resumen.total_gastos }}
+                    </h2>
+
+                    <p>
+                        Gastos operativos
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-stat">
+
+                <div class="card-body text-center">
+
+                    <h5>Planilla</h5>
+
+                    <h2>
+                        Q{{ resumen.total_planilla }}
+                    </h2>
+
+                    <p>
+                        Trabajadores
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-stat">
+
+                <div class="card-body text-center">
+
+                    <h5>Servicios</h5>
+
+                    <h2>
+                        Q{{ resumen.total_servicios }}
+                    </h2>
+
+                    <p>
+                        Públicos
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-stat">
+
+                <div class="card-body text-center">
+
+                    <h5>Licencias</h5>
+
+                    <h2>
+                        Q{{ resumen.total_licencias }}
+                    </h2>
+
+                    <p>
+                        Software
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header">
+            Desglose por Sucursal
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover shadow">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sucursal</th>
+
+                            <th>Planilla</th>
+
+                            <th>Servicios Públicos</th>
+
+                            <th>Licencias Software</th>
+
+                            <th>Otros</th>
+
+                            <th>Total Sucursal</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for sucursal in gastos_sucursal %}
+
+                        <tr>
+
+                            <td>
+                                {{ sucursal.nombre_sucursal }}
+                            </td>
+
+                            <td>
+                                Q{{ sucursal.planilla }}
+                            </td>
+
+                            <td>
+                                Q{{ sucursal.servicios }}
+                            </td>
+
+                            <td>
+                                Q{{ sucursal.licencias }}
+                            </td>
+
+                            <td>
+                                Q{{ sucursal.otros }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Q{{ sucursal.total_sucursal }}
+                                </strong>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header">
+            Planilla Detallada por Trabajador
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover shadow">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Empleado</th>
+
+                            <th>Rol</th>
+
+                            <th>Sucursal</th>
+
+                            <th>Sueldo Base</th>
+
+                            <th>Bonificación</th>
+
+                            <th>Descuentos</th>
+
+                            <th>Total a Pagar</th>
+
+                            <th>Fecha Registro</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for empleado in planilla_empleados %}
+
+                        <tr>
+
+                            <td>
+                                {{ empleado.id_planilla }}
+                            </td>
+
+                            <td>
+                                {{ empleado.empleado }}
+                            </td>
+
+                            <td>
+
+                                {% if empleado.rol == "Administrador" %}
+
+                                    <span class="badge bg-primary">
+                                        Administrador
+                                    </span>
+
+                                {% elif empleado.rol == "Recepcionista" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Recepcionista
+                                    </span>
+
+                                {% elif empleado.rol == "Técnico" %}
+
+                                    <span class="badge bg-success">
+                                        Técnico
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ empleado.rol }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ empleado.nombre_sucursal }}
+                            </td>
+
+                            <td>
+                                Q{{ empleado.sueldo_base }}
+                            </td>
+
+                            <td>
+                                Q{{ empleado.bonificacion }}
+                            </td>
+
+                            <td>
+                                Q{{ empleado.descuentos }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Q{{ empleado.total_pagar }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ empleado.fecha_registro }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            Detalle de Gastos Registrados
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover shadow">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Sucursal</th>
+
+                            <th>Tipo de Gasto</th>
+
+                            <th>Monto</th>
+
+                            <th>Fecha</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for gasto in gastos %}
+
+                        <tr>
+
+                            <td>
+                                {{ gasto.id_gasto }}
+                            </td>
+
+                            <td>
+                                {{ gasto.nombre_sucursal }}
+                            </td>
+
+                            <td>
+
+                                {% if gasto.tipo_gasto == "Planilla_Sueldos" %}
+
+                                    <span class="badge bg-primary">
+                                        Planilla Sueldos
+                                    </span>
+
+                                {% elif gasto.tipo_gasto == "Servicios_Publicos" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Servicios Públicos
+                                    </span>
+
+                                {% elif gasto.tipo_gasto == "Licencias_Software" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Licencias Software
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ gasto.tipo_gasto }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <strong>
+                                    Q{{ gasto.monto }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ gasto.fecha_gasto }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

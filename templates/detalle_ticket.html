@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Detalle Ticket</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Detalle y actualización de ticket
+            </small>
+        </div>
+
+        <a href="/tickets" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            Detalle Ticket {{ ticket.id_ticket }}
+        </h1>
+
+        <p class="section-subtitle">
+            Información general, diagnóstico técnico, costos y estado actual del ticket.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-8">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header">
+                    Información del Ticket
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <p>
+                                <strong>ID:</strong>
+                                {{ ticket.id_ticket }}
+                            </p>
+
+                            <p>
+                                <strong>Cliente:</strong>
+                                {{ ticket.cliente_nombre }}
+                            </p>
+
+                            <p>
+                                <strong>Técnico:</strong>
+                                {{ ticket.tecnico_nombre or "Sin asignar" }}
+                            </p>
+
+                            <p>
+                                <strong>Equipo:</strong>
+                                {{ ticket.marca }} {{ ticket.modelo }}
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <p>
+                                <strong>Estado:</strong>
+                                {{ ticket.estado_proceso }}
+                            </p>
+
+                            <p>
+                                <strong>Presupuesto:</strong>
+                                {{ ticket.estado_presupuesto }}
+                            </p>
+
+                            <p>
+                                <strong>Prioridad:</strong>
+                                {{ ticket.prioridad }}
+                            </p>
+
+                            <p>
+                                <strong>Sucursal:</strong>
+                                {{ ticket.nombre_sucursal }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header">
+                    Falla y Diagnóstico
+                </div>
+
+                <div class="card-body">
+
+                    <h5>
+                        Descripción de la Falla
+                    </h5>
+
+                    <div class="alert alert-secondary">
+
+                        {{ ticket.descripcion_falla }}
+
+                    </div>
+
+                    <h5>
+                        Diagnóstico Técnico
+                    </h5>
+
+                    <div class="alert alert-info">
+
+                        {{ ticket.diagnostico_tecnico or "Sin diagnóstico" }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header">
+                    Actualizar Ticket
+                </div>
+
+                <div class="card-body">
+
+                    <form
+                        action="/actualizar-ticket/{{ ticket.id_ticket }}"
+                        method="POST"
+                    >
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Estado
+                            </label>
+
+                            <select
+                                name="estado_proceso"
+                                class="form-select"
+                            >
+
+                                <option
+                                    value="Ingreso"
+                                    {% if ticket.estado_proceso == "Ingreso" %}selected{% endif %}
+                                >
+                                    Ingreso
+                                </option>
+
+                                <option
+                                    value="Diagnóstico"
+                                    {% if ticket.estado_proceso == "Diagnóstico" %}selected{% endif %}
+                                >
+                                    Diagnóstico
+                                </option>
+
+                                <option
+                                    value="Espera de Partes"
+                                    {% if ticket.estado_proceso == "Espera de Partes" %}selected{% endif %}
+                                >
+                                    Espera de Partes
+                                </option>
+
+                                <option
+                                    value="Reparación"
+                                    {% if ticket.estado_proceso == "Reparación" %}selected{% endif %}
+                                >
+                                    Reparación
+                                </option>
+
+                                <option
+                                    value="Comprobación de equipo"
+                                    {% if ticket.estado_proceso == "Comprobación de equipo" %}selected{% endif %}
+                                >
+                                    Comprobación de equipo
+                                </option>
+
+                                <option
+                                    value="Listo para Retiro"
+                                    {% if ticket.estado_proceso == "Listo para Retiro" %}selected{% endif %}
+                                >
+                                    Listo para Retiro
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Estado Presupuesto
+                            </label>
+
+                            <select
+                                name="estado_presupuesto"
+                                class="form-select"
+                            >
+
+                                <option
+                                    value="Pendiente"
+                                    {% if ticket.estado_presupuesto == "Pendiente" %}selected{% endif %}
+                                >
+                                    Pendiente
+                                </option>
+
+                                <option
+                                    value="Aprobado"
+                                    {% if ticket.estado_presupuesto == "Aprobado" %}selected{% endif %}
+                                >
+                                    Aprobado
+                                </option>
+
+                                <option
+                                    value="Rechazado"
+                                    {% if ticket.estado_presupuesto == "Rechazado" %}selected{% endif %}
+                                >
+                                    Rechazado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Diagnóstico Técnico
+                            </label>
+
+                            <textarea
+                                name="diagnostico_tecnico"
+                                class="form-control"
+                                rows="5"
+                            >{{ ticket.diagnostico_tecnico }}</textarea>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Monto Repuestos
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    name="monto_repuestos_estimado"
+                                    class="form-control"
+                                    value="{{ ticket.monto_repuestos_estimado }}"
+                                >
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Mano de Obra
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    name="monto_mano_obra_estimado"
+                                    class="form-control"
+                                    value="{{ ticket.monto_mano_obra_estimado }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Costo Estimado Total
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                value="{{ ticket.costo_estimado }}"
+                                readonly
+                            >
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                Actualizar Ticket
+                            </button>
+
+                            <a
+                                href="/tickets"
+                                class="btn btn-secondary"
+                            >
+                                Volver
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header">
+                    Resumen de Costos
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Repuestos:</strong>
+                        Q{{ ticket.monto_repuestos_estimado }}
+                    </p>
+
+                    <p>
+                        <strong>Mano de Obra:</strong>
+                        Q{{ ticket.monto_mano_obra_estimado }}
+                    </p>
+
+                    <hr>
+
+                    <h4>
+                        Total: Q{{ ticket.costo_estimado }}
+                    </h4>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header">
+                    Facturación
+                </div>
+
+                <div class="card-body">
+
+                    {% if ticket.estado_proceso == "Listo para Retiro" and not ticket.id_factura %}
+
+                        <p class="text-muted">
+                            El ticket está en cierre y ya puede generarse su factura.
+                        </p>
+
+                        <a
+                            href="/generar-factura/{{ ticket.id_ticket }}"
+                            class="btn btn-warning w-100"
+                        >
+                            Generar Factura
+                        </a>
+
+                    {% elif ticket.id_factura %}
+
+                        <div class="alert alert-success">
+                            Este ticket ya tiene factura generada.
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-secondary">
+                            La factura se podrá generar cuando el ticket esté en Listo para Retiro.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="alert alert-info">
+                Actualiza el diagnóstico, costos y estado del proceso conforme avance la reparación.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dashboard Técnico</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Panel técnico
+            </small>
+
+        </div>
+
+        <a href="/logout" class="btn btn-outline-light">
+            Salir
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            Reparaciones Asignadas
+        </h1>
+
+        <p class="section-subtitle">
+            Los tickets con prioridad alta se muestran primero.
+        </p>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover shadow">
+
+            <thead>
+
+                <tr>
+
+                    <th>Ticket</th>
+
+                    <th>Cliente</th>
+
+                    <th>Técnico</th>
+
+                    <th>Equipo</th>
+
+                    <th>Estado</th>
+
+                    <th>Presupuesto</th>
+
+                    <th>Prioridad</th>
+
+                    <th>Costo</th>
+
+                    <th>Acción</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td>{{ ticket.id_ticket }}</td>
+
+                    <td>{{ ticket.cliente_nombre }}</td>
+
+                    <td>{{ ticket.tecnico_nombre or "Sin asignar" }}</td>
+
+                    <td>{{ ticket.marca }} {{ ticket.modelo }}</td>
+
+                    <td>
+
+                        {% if ticket.estado_proceso == "Ingreso" %}
+
+                            <span class="badge bg-secondary">
+                                Ingreso
+                            </span>
+
+                        {% elif ticket.estado_proceso == "Diagnóstico" %}
+
+                            <span class="badge bg-primary">
+                                Diagnóstico
+                            </span>
+
+                        {% elif ticket.estado_proceso == "Espera de Partes" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Espera de Partes
+                            </span>
+
+                        {% elif ticket.estado_proceso == "Reparación" %}
+
+                            <span class="badge bg-info text-dark">
+                                Reparación
+                            </span>
+
+                        {% elif ticket.estado_proceso == "Comprobación de equipo" %}
+
+                            <span class="badge bg-dark">
+                                Comprobación
+                            </span>
+
+                        {% elif ticket.estado_proceso == "Listo para Retiro" %}
+
+                            <span class="badge bg-success">
+                                Listo para Retiro
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-light text-dark">
+                                {{ ticket.estado_proceso }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if ticket.estado_presupuesto == "Aprobado" %}
+
+                            <span class="badge bg-success">
+                                Aprobado
+                            </span>
+
+                        {% elif ticket.estado_presupuesto == "Rechazado" %}
+
+                            <span class="badge bg-danger">
+                                Rechazado
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pendiente
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if ticket.prioridad == "Alta" %}
+
+                            <span class="badge bg-danger">
+                                Alta
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                Baja
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>Q{{ ticket.costo_estimado }}</td>
+
+                    <td>
+
+                        <a
+                            href="/ticket/{{ ticket.id_ticket }}"
+                            class="btn btn-sm btn-success"
+                        >
+                            Trabajar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

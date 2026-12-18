@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Equipos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Equipos registrados por cliente
+            </small>
+
+        </div>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="page-title mb-2">
+                Equipos
+            </h1>
+
+            <p class="section-subtitle">
+                Consulta y administra los equipos asociados a clientes.
+            </p>
+
+        </div>
+
+        <a href="/equipos/nuevo" class="btn btn-success">
+            Agregar Equipo
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover shadow">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Cliente</th>
+
+                <th>Sucursal</th>
+
+                <th>Categoría</th>
+
+                <th>Marca</th>
+
+                <th>Modelo</th>
+
+                <th>IMEI / Serie</th>
+
+                <th>Estado Físico</th>
+
+                <th>Acciones</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for equipo in equipos %}
+
+            <tr>
+
+                <td>{{ equipo.id_equipo }}</td>
+
+                <td>{{ equipo.cliente_nombre or "Sin cliente" }}</td>
+
+                <td>{{ equipo.nombre_sucursal or "Sin sucursal" }}</td>
+
+                <td>{{ equipo.categoria }}</td>
+
+                <td>{{ equipo.marca }}</td>
+
+                <td>{{ equipo.modelo }}</td>
+
+                <td>{{ equipo.imei_serie }}</td>
+
+                <td>{{ equipo.estado_fisico_inicial }}</td>
+
+                <td>
+
+                    <a
+                        href="/equipos/editar/{{ equipo.id_equipo }}"
+                        class="btn btn-sm btn-primary"
+                    >
+                        Editar
+                    </a>
+
+                    <a
+                        href="/equipos/eliminar/{{ equipo.id_equipo }}"
+                        class="btn btn-sm btn-danger"
+                        onclick="return confirm('¿Seguro que deseas eliminar este equipo?')"
+                    >
+                        Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

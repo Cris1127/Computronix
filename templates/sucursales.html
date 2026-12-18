@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sucursales</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container-fluid px-4 py-2">
+
+        <span class="navbar-brand">
+            Sucursales
+        </span>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <h1 class="page-title mb-4">
+        Resumen por Sucursal
+    </h1>
+
+    <div class="table-card">
+        <table class="table table-hover align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SUCURSAL</th>
+                    <th>TÉCNICOS</th>
+                    <th>RECEPCIONISTAS</th>
+                    <th>TICKETS</th>
+                    <th>TOTAL ESTIMADO</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for sucursal in sucursales %}
+
+                <tr>
+                    <td>{{ sucursal.id_sucursal }}</td>
+                    <td>{{ sucursal.nombre_sucursal }}</td>
+                    <td>{{ sucursal.total_tecnicos }}</td>
+                    <td>{{ sucursal.total_recepcionistas }}</td>
+                    <td>{{ sucursal.total_tickets }}</td>
+                    <td>Q{{ sucursal.total_estimado }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+
+</html>

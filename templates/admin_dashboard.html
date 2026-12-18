@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Administrador General</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+            <small class="text-white-50">
+                Centro de administración general
+            </small>
+        </div>
+
+        <a href="/logout" class="btn btn-outline-light">
+            Salir
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-5">
+
+        <h1 class="page-title mb-2">
+            Panel General
+        </h1>
+
+        <p class="section-subtitle">
+            Resumen centralizado de operaciones, tickets, clientes y módulos administrativos.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Total Tickets</h5>
+                    <h2>{{ total_tickets }}</h2>
+                    <p>Registrados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>En Ingreso</h5>
+                    <h2>{{ tickets_ingreso }}</h2>
+                    <p>Pendientes iniciales</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Diagnóstico</h5>
+                    <h2>{{ tickets_diagnostico }}</h2>
+                    <p>En revisión técnica</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Reparación</h5>
+                    <h2>{{ tickets_reparacion }}</h2>
+                    <p>En proceso</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Listos</h5>
+                    <h2>{{ tickets_listos }}</h2>
+                    <p>Para retiro</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Clientes</h5>
+                    <h2>{{ total_clientes }}</h2>
+                    <p>Registrados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Técnicos</h5>
+                    <h2>{{ total_tecnicos }}</h2>
+                    <p>Disponibles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card dashboard-stat">
+                <div class="card-body text-center">
+                    <h5>Total Estimado</h5>
+                    <h2>Q{{ total_ingresos }}</h2>
+                    <p>Ingresos estimados</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="mb-4">
+        <h2 class="page-title" style="font-size: 2.5rem;">
+            Módulos del Sistema
+        </h2>
+        <p class="section-subtitle">
+            Accesos administrativos disponibles para el administrador general.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <a href="/tickets" class="module-card">
+                <h5>Gestionar Tickets</h5>
+                <p>Ver, revisar y administrar tickets de reparación.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/crear-ticket" class="module-card">
+                <h5>Crear Ticket</h5>
+                <p>Registrar una nueva orden de reparación.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/registrar-cliente" class="module-card">
+                <h5>Registrar Cliente</h5>
+                <p>Agregar clientes nuevos al sistema.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/consulta" class="module-card">
+                <h5>Consulta Cliente</h5>
+                <p>Consultar el avance de una reparación.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/inventario" class="module-card">
+                <h5>Inventario</h5>
+                <p>Administrar repuestos por sucursal.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/facturas" class="module-card">
+                <h5>Facturas</h5>
+                <p>Revisar facturas generadas por tickets cerrados.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/gastos" class="module-card">
+                <h5>Gastos</h5>
+                <p>Consultar gastos, planilla y costos administrativos.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/bitacoras" class="module-card">
+                <h5>Bitácoras</h5>
+                <p>Revisar accesos, consultas y eventos del sistema.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/usuarios-admin" class="module-card">
+                <h5>Usuarios</h5>
+                <p>Ver colaboradores, clientes y roles registrados.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/sucursales" class="module-card">
+                <h5>Sucursales</h5>
+                <p>Consultar operación y métricas por sede.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/equipos" class="module-card">
+                <h5>Equipos</h5>
+                <p>Administrar equipos registrados por sucursal.</p>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/asignar-tecnicos" class="module-card">
+                <h5>Asignar Técnicos</h5>
+                <p>Asignar tickets pendientes a técnicos disponibles.</p>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

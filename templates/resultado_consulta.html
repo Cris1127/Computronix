@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Resultado Consulta</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+    <style>
+
+        .progress-container{
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .progress{
+            height: 30px;
+            border-radius: 50px;
+            background: #dbeafe;
+            overflow: hidden;
+        }
+
+        .progress-bar{
+            font-weight: bold;
+            font-size: 14px;
+            background: linear-gradient(90deg, #2563eb, #0891b2);
+            transition: width 0.6s ease;
+        }
+
+        .timeline{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 10px;
+        }
+
+        .timeline-step{
+            text-align: center;
+            width: 16%;
+        }
+
+        .circle{
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            font-weight: bold;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+
+        .timeline-step.active .circle{
+            background: #2563eb;
+            color: white;
+        }
+
+        .timeline-step.completed .circle{
+            background: #059669;
+            color: white;
+        }
+
+        .timeline-step p{
+            margin-top: 8px;
+            font-size: 13px;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .estado-actual{
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        @media (max-width: 768px){
+
+            .timeline{
+                flex-direction: column;
+            }
+
+            .timeline-step{
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left;
+            }
+
+            .circle{
+                margin: 0;
+            }
+
+            .timeline-step p{
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Consulta de estado de reparación
+            </small>
+
+        </div>
+
+        <a href="/consulta" class="btn btn-outline-light">
+            Nueva Consulta
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    {% if ticket %}
+
+        <div class="mb-4">
+
+            <h1 class="page-title mb-2">
+                Estado del Ticket {{ ticket.id_ticket }}
+            </h1>
+
+            <p class="section-subtitle">
+                Seguimiento visual del avance de la reparación.
+            </p>
+
+        </div>
+
+        <div class="card shadow mb-4">
+
+            <div class="card-header">
+                Progreso de Reparación
+            </div>
+
+            <div class="card-body">
+
+                <p class="estado-actual">
+                    Estado actual: {{ ticket.estado_proceso }}
+                </p>
+
+                <div class="progress-container">
+
+                    <div class="progress">
+
+                        <div
+                            id="barraProgreso"
+                            class="progress-bar"
+                            role="progressbar"
+                            data-progreso="{{ progreso }}"
+                            aria-valuenow="{{ progreso }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                        >
+                            {{ progreso }}%
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline">
+
+                    <div class="timeline-step {% if etapa_actual > 1 %}completed{% elif etapa_actual == 1 %}active{% endif %}">
+
+                        <div class="circle">
+                            1
+                        </div>
+
+                        <p>
+                            Ingreso
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-step {% if etapa_actual > 2 %}completed{% elif etapa_actual == 2 %}active{% endif %}">
+
+                        <div class="circle">
+                            2
+                        </div>
+
+                        <p>
+                            Diagnóstico
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-step {% if etapa_actual > 3 %}completed{% elif etapa_actual == 3 %}active{% endif %}">
+
+                        <div class="circle">
+                            3
+                        </div>
+
+                        <p>
+                            Espera de Partes
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-step {% if etapa_actual > 4 %}completed{% elif etapa_actual == 4 %}active{% endif %}">
+
+                        <div class="circle">
+                            4
+                        </div>
+
+                        <p>
+                            Reparación
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-step {% if etapa_actual > 5 %}completed{% elif etapa_actual == 5 %}active{% endif %}">
+
+                        <div class="circle">
+                            5
+                        </div>
+
+                        <p>
+                            Comprobación
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-step {% if etapa_actual == 6 %}active{% endif %}">
+
+                        <div class="circle">
+                            6
+                        </div>
+
+                        <p>
+                            Listo para Retiro
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="card shadow">
+
+                    <div class="card-header">
+                        Información del Cliente
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Cliente:</strong>
+                            {{ ticket.cliente_nombre }}
+                        </p>
+
+                        <p>
+                            <strong>Ticket:</strong>
+                            {{ ticket.id_ticket }}
+                        </p>
+
+                        <p>
+                            <strong>Prioridad:</strong>
+                            {{ ticket.prioridad }}
+                        </p>
+
+                        <p>
+                            <strong>Presupuesto:</strong>
+                            {{ ticket.estado_presupuesto }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card shadow">
+
+                    <div class="card-header">
+                        Información del Equipo
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Equipo:</strong>
+                            {{ ticket.marca }} {{ ticket.modelo }}
+                        </p>
+
+                        <p>
+                            <strong>Falla Reportada:</strong>
+                            {{ ticket.descripcion_falla }}
+                        </p>
+
+                        <p>
+                            <strong>Diagnóstico:</strong>
+                            {{ ticket.diagnostico_tecnico or "Aún no disponible" }}
+                        </p>
+
+                        <p>
+                            <strong>Costo Estimado:</strong>
+                            Q{{ ticket.costo_estimado }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% if ticket.estado_proceso == "Listo para Retiro" %}
+
+            <div class="alert alert-success mt-4">
+                El equipo está listo para ser retirado. Puede acercarse a la sucursal correspondiente.
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info mt-4">
+                Su equipo continúa en proceso. Puede volver a consultar el estado usando su número de ticket.
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="card shadow mx-auto" style="max-width: 700px;">
+
+            <div class="card-header">
+                Ticket no encontrado
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-danger">
+                    No se encontró ningún ticket con el código ingresado.
+                </div>
+
+                <a href="/consulta" class="btn btn-primary w-100">
+                    Intentar de Nuevo
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+    const barra = document.getElementById("barraProgreso");
+
+    if (barra) {
+
+        const progreso = barra.getAttribute("data-progreso");
+
+        barra.style.width = progreso + "%";
+
+        barra.textContent = progreso + "%";
+
+    }
+
+</script>
+
+</body>
+
+</html>

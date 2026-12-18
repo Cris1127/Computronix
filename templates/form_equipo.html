@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Formulario Equipo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4 py-1">
+
+        <div>
+
+            <span class="navbar-brand d-block mb-0">
+                Computronix
+            </span>
+
+            <small class="text-white-50">
+                Registro y edición de equipos
+            </small>
+
+        </div>
+
+        <a href="/equipos" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+
+        <h1 class="page-title mb-2">
+            {% if equipo %}
+                Editar Equipo
+            {% else %}
+                Agregar Equipo
+            {% endif %}
+        </h1>
+
+        <p class="section-subtitle">
+            Asocia el equipo a un cliente y a una sucursal.
+        </p>
+
+    </div>
+
+    <div class="card shadow mx-auto" style="max-width: 800px;">
+
+        <div class="card-header">
+            Datos del Equipo
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ accion }}" method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <select
+                        name="id_cliente"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccione cliente
+                        </option>
+
+                        {% for cliente in clientes %}
+
+                        <option
+                            value="{{ cliente.id_usuario }}"
+                            {% if equipo and equipo.id_cliente == cliente.id_usuario %}selected{% endif %}
+                        >
+                            {{ cliente.nombre }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Sucursal
+                    </label>
+
+                    <select
+                        name="id_sucursal"
+                        class="form-select"
+                        required
+                    >
+
+                        {% for sucursal in sucursales %}
+
+                        <option
+                            value="{{ sucursal.id_sucursal }}"
+                            {% if equipo and equipo.id_sucursal == sucursal.id_sucursal %}selected{% endif %}
+                        >
+                            {{ sucursal.nombre_sucursal }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Categoría
+                        </label>
+
+                        <input
+                            type="text"
+                            name="categoria"
+                            class="form-control"
+                            value="{{ equipo.categoria if equipo else '' }}"
+                            placeholder="Ej. Laptop, Celular, Tablet"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Marca
+                        </label>
+
+                        <input
+                            type="text"
+                            name="marca"
+                            class="form-control"
+                            value="{{ equipo.marca if equipo else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Modelo
+                        </label>
+
+                        <input
+                            type="text"
+                            name="modelo"
+                            class="form-control"
+                            value="{{ equipo.modelo if equipo else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            IMEI / Serie
+                        </label>
+
+                        <input
+                            type="text"
+                            name="imei_serie"
+                            class="form-control"
+                            value="{{ equipo.imei_serie if equipo else '' }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Contraseña Desbloqueo
+                    </label>
+
+                    <input
+                        type="text"
+                        name="contrasena_desbloqueo"
+                        class="form-control"
+                        value="{{ equipo.contrasena_desbloqueo if equipo else '' }}"
+                        placeholder="Si no aplica, escribir N/A"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Estado Físico Inicial
+                    </label>
+
+                    <textarea
+                        name="estado_fisico_inicial"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Ej. pantalla quebrada, sin cargador, rayones, humedad, etc."
+                        required
+                    >{{ equipo.estado_fisico_inicial if equipo else '' }}</textarea>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button class="btn btn-success">
+                        Guardar
+                    </button>
+
+                    <a href="/equipos" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

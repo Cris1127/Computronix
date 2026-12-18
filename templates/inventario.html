@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Inventario</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+
+    <div class="container-fluid">
+
+        <span class="navbar-brand">
+            Inventario de Repuestos
+        </span>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Inventario</h2>
+
+        {% if admin_general %}
+
+            <a href="/inventario/nuevo" class="btn btn-success">
+                Agregar Repuesto
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <table class="table table-bordered table-hover bg-white shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Sucursal</th>
+
+                <th>Repuesto</th>
+
+                <th>Stock Actual</th>
+
+                <th>Stock Mínimo</th>
+
+                <th>Precio Costo</th>
+
+                <th>Precio Venta</th>
+
+                <th>Estado</th>
+
+                {% if admin_general %}
+
+                    <th>Acciones</th>
+
+                {% endif %}
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for r in repuestos %}
+
+            <tr>
+
+                <td>{{ r.id_repuesto }}</td>
+
+                <td>{{ r.nombre_sucursal }}</td>
+
+                <td>{{ r.nombre_repuesto }}</td>
+
+                <td>{{ r.stock_actual }}</td>
+
+                <td>{{ r.stock_minimo_critico }}</td>
+
+                <td>Q{{ r.precio_costo }}</td>
+
+                <td>Q{{ r.precio_venta }}</td>
+
+                <td>
+
+                    {% if r.stock_actual <= r.stock_minimo_critico %}
+
+                        <span class="badge bg-danger">
+                            Stock crítico
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                {% if admin_general %}
+
+                <td>
+
+                    <a
+                        href="/inventario/editar/{{ r.id_repuesto }}"
+                        class="btn btn-sm btn-primary"
+                    >
+                        Editar
+                    </a>
+
+                    <a
+                        href="/inventario/eliminar/{{ r.id_repuesto }}"
+                        class="btn btn-sm btn-danger"
+                        onclick="return confirm('¿Seguro que deseas eliminar este repuesto?')"
+                    >
+                        Eliminar
+                    </a>
+
+                </td>
+
+                {% endif %}
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

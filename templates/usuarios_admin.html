@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Usuarios</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+
+    <div class="container-fluid">
+
+        <span class="navbar-brand">
+            Usuarios del Sistema
+        </span>
+
+        <a href="/admin-dashboard" class="btn btn-outline-light">
+            Volver
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Total Colaboradores y Clientes
+    </h2>
+
+    <table class="table table-bordered table-hover bg-white shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>DPI</th>
+
+                <th>Nombre</th>
+
+                <th>Correo</th>
+
+                <th>Teléfono</th>
+
+                <th>Rol</th>
+
+                <th>Sucursal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for usuario in usuarios %}
+
+            <tr>
+
+                <td>{{ usuario.id_usuario }}</td>
+
+                <td>{{ usuario.dpi or "Sin DPI" }}</td>
+
+                <td>{{ usuario.nombre }}</td>
+
+                <td>{{ usuario.correo }}</td>
+
+                <td>{{ usuario.telefono }}</td>
+
+                <td>
+
+                    {% if usuario.rol == "Administrador" %}
+
+                        <span class="badge bg-dark">
+                            Administrador
+                        </span>
+
+                    {% elif usuario.rol == "Recepcionista" %}
+
+                        <span class="badge bg-primary">
+                            Recepcionista
+                        </span>
+
+                    {% elif usuario.rol == "Técnico" %}
+
+                        <span class="badge bg-success">
+                            Técnico
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Cliente
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ usuario.nombre_sucursal or "General" }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>
